@@ -1,0 +1,27 @@
+[package]
+name = "tokei-slint"
+version = "0.1.0"
+edition = "2021"
+authors = ["Tasuku Suzuki"]
+description = "Analog clock application for Pimoroni HyperPixel 2r round display on Raspberry Pi"
+license = "MIT"
+repository = "https://github.com/task-jp/tokei-slint"
+keywords = ["raspberry-pi", "hyperpixel", "clock", "slint", "embedded"]
+categories = ["embedded", "gui"]
+readme = "README.md"
+
+[dependencies]
+slint = "1.14"
+
+[features]
+default = []
+pi = ["slint/backend-linuxkms", "slint/renderer-skia"]
+pi-femtovg = ["slint/backend-linuxkms", "slint/renderer-femtovg"]
+
+[[bin]]
+name = "tokei"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+strip = true

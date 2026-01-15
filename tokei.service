@@ -1,0 +1,13 @@
+[Unit]
+Description=Tokei Analog Clock Display
+After=local-fs.target
+
+[Service]
+Type=simple
+Environment=SLINT_BACKEND=linuxkms
+ExecStart=/usr/local/bin/tokei
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target
